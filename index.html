@@ -1,0 +1,1149 @@
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║               SQL ACADEMY — ORIGIN                          ║
+  ╠══════════════════════════════════════════════════════════════╣
+  ║  © 2026 Carlton Franks. All Rights Reserved.                ║
+  ║  Author  : Carlton Franks                                   ║
+  ║  Contact : cfranks518@gmail.com                             ║
+  ║  Created : 2026                                             ║
+  ╠══════════════════════════════════════════════════════════════╣
+  ║  This source code is the intellectual property of Carlton   ║
+  ║  Franks. Unauthorized copying, distribution, modification,  ║
+  ║  or use of this code — in whole or in part — without        ║
+  ║  express written permission from the author is strictly     ║
+  ║  prohibited.                                                ║
+  ║                                                             ║
+  ║  For licensing or permissions: cfranks518@gmail.com         ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Academy — Origin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070c15;--surface:#0c1524;--panel:#101e32;--panel2:#152335;
+  --border:#1a2d4a;--border2:#243d60;
+  --text:#c5d5ee;--text-dim:#4a6278;--text-muted:#2a3d55;
+  --amber:#e8a020;--amber-light:#ffc040;--amber-dark:rgba(232,160,32,0.12);
+  --teal:#1bbf9f;--teal-bg:rgba(27,191,159,0.08);--teal-border:rgba(27,191,159,0.25);
+  --green:#25c07c;--red:#f06060;--code-bg:#080e1c;
+  --ui:'Outfit',sans-serif;--head:'Syne',sans-serif;--mono:'JetBrains Mono',monospace;
+  --r:8px;--rl:12px;
+}
+html,body{height:100%;font-family:var(--ui);background:var(--bg);color:var(--text);font-size:26px;line-height:1.6}
+body{display:flex;flex-direction:column}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(7,12,21,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:0 20px;height:80px;flex-shrink:0}
+.logo{font-family:var(--head);font-size:29px;font-weight:800;color:var(--amber);letter-spacing:-0.3px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo em{color:var(--text-dim);font-style:normal;font-weight:600}
+.origin-tag{font-size:14px;font-weight:600;color:var(--text-muted);background:var(--panel);border:1px solid var(--border);padding:3px 12px;border-radius:20px;font-family:var(--mono);letter-spacing:.5px}
+.prog-wrap{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.prog-bar{flex:1;max-width:240px;height:3px;background:var(--panel2);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--amber);border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.prog-lbl{font-size:20px;color:var(--text-dim);white-space:nowrap}
+.hdr-btn{background:var(--panel);border:1px solid var(--border);color:var(--text-dim);padding:5px 14px;border-radius:var(--r);font-size:22px;font-family:var(--ui);cursor:pointer;transition:all .2s;white-space:nowrap}
+.hdr-btn:hover{color:var(--text);border-color:var(--border2)}
+
+/* LAYOUT */
+.app{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:340px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column}
+.sb-cat{padding:16px 16px 6px;font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted)}
+.sb-cat:first-child{margin-top:8px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:all .15s;border-left:2px solid transparent;position:relative}
+.sb-item:hover{background:var(--panel)}
+.sb-item.active{background:var(--panel);border-left-color:var(--amber)}
+.sb-item.active .sb-title{color:var(--amber-light)}
+.sb-check{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;color:transparent;transition:all .2s;background:transparent}
+.sb-item.done .sb-check{background:var(--green);border-color:var(--green);color:#000}
+.sb-title{font-size:22px;font-weight:500;color:var(--text-dim);transition:color .15s}
+.sb-item:hover .sb-title{color:var(--text)}
+.sb-num{font-size:19px;color:var(--text-muted);font-family:var(--mono);margin-right:2px}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;padding:36px 44px 80px;scroll-behavior:smooth}
+
+/* ── TABLET (≤900px) ── */
+@media(max-width:900px){
+  html,body{font-size:19px}
+  .hdr{height:68px}
+  .logo{font-size:22px}
+  .prog-lbl{font-size:15px}
+  .hdr-btn{font-size:17px}
+  .main{padding:24px 22px 60px}
+  .l-title{font-size:37px}
+  .sidebar{width:260px}
+  .sb-title{font-size:17px}
+  .sql-in{font-size:19px}
+  .btn-run,.btn-2,.btn-nav{font-size:19px}
+}
+
+/* ── MOBILE PORTRAIT (≤700px) ── */
+@media(max-width:700px){
+  html,body{font-size:13px;height:auto;min-height:100%;overflow-x:hidden}
+
+  /* Header */
+  .hdr{height:50px;padding:0 12px;gap:8px;position:sticky;top:0;width:100%;box-sizing:border-box}
+  .logo{font-size:16px;gap:6px}
+  .origin-tag{font-size:9px;padding:2px 7px;letter-spacing:.2px}
+  .prog-bar{max-width:70px;height:3px}
+  .prog-lbl{display:none}
+  .hdr-btn{font-size:11px;padding:5px 10px;min-height:30px}
+
+  /* App — full width column */
+  .app{flex-direction:column;overflow:visible;height:auto;min-height:0;width:100%;box-sizing:border-box}
+  .restart-bar{padding:10px 14px;gap:10px}
+  .restart-bar-text{font-size:13px}
+  .restart-bar-btn{font-size:13px;padding:8px 18px}
+
+  /* Sidebar → horizontal scrolling lesson strip */
+  .sidebar{
+    display:flex !important;
+    flex-direction:row;
+    width:100%;
+    box-sizing:border-box;
+    height:auto;
+    border-right:none;
+    border-bottom:1px solid var(--border);
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:8px 10px;
+    gap:6px;
+    flex-shrink:0;
+    position:sticky;
+    top:50px;
+    z-index:90;
+    background:var(--surface);
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .sidebar::-webkit-scrollbar{display:none}
+  .sb-cat{display:none}
+  .sb-item{
+    flex-shrink:0;
+    padding:6px 13px;
+    border-left:none;
+    border:1px solid var(--border);
+    border-radius:20px;
+    white-space:nowrap;
+    background:var(--panel);
+    min-height:30px;
+    display:flex;
+    align-items:center;
+  }
+  .sb-item.active{border-color:var(--amber);background:var(--amber-dark)}
+  .sb-item.done{border-color:rgba(37,192,124,0.35)}
+  .sb-check{display:none}
+  .sb-title{font-size:11px;font-weight:600;color:var(--text-dim)}
+  .sb-item.active .sb-title{color:var(--amber-light)}
+  .sb-num{font-size:10px}
+
+  /* Main — explicitly full width */
+  .main{
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    overflow-x:hidden;
+    overflow-y:visible;
+    height:auto;
+    padding:16px 14px 48px;
+  }
+
+  /* Lesson header */
+  .l-meta{gap:5px;margin-bottom:8px}
+  .badge{font-size:10px;padding:3px 8px}
+  .l-title{font-size:20px;margin-bottom:14px;line-height:1.2}
+
+  /* Theory */
+  .theory{line-height:1.7}
+  .theory h2{font-size:10px;margin-bottom:10px}
+  .theory p{font-size:13px;margin-bottom:10px}
+  .theory li{font-size:13px}
+  .theory code{font-size:11px;padding:1px 5px}
+  .theory pre{padding:12px 13px;margin:10px 0;overflow-x:auto}
+  .theory pre code{font-size:11px;line-height:1.7}
+
+  /* Challenge */
+  .chal{padding:13px 15px;margin-bottom:14px}
+  .chal-lbl{font-size:10px;margin-bottom:5px}
+  .chal-text{font-size:13px}
+
+  /* Editor */
+  .ed-wrap{margin-bottom:12px}
+  .ed-top{padding:8px 12px}
+  .ed-lbl{font-size:10px}
+  .ed-reset{font-size:10px}
+  .sql-in{font-size:11px;padding:12px 13px;min-height:80px;resize:vertical;line-height:1.65;width:100%;box-sizing:border-box}
+  .ed-actions{gap:8px;margin-top:10px;flex-wrap:wrap}
+  .btn-run{font-size:13px;padding:11px 18px;min-height:42px}
+  .btn-2{font-size:12px;padding:11px 15px;min-height:42px}
+  .shortcut-hint{display:none}
+
+  /* Results */
+  .results-wrap{margin-bottom:18px}
+  .res-badge{font-size:10px;padding:3px 8px}
+  .res-count{font-size:10px}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;box-sizing:border-box}
+  .rtbl{font-size:11px}
+  .rtbl th{font-size:10px;padding:8px 10px}
+  .rtbl td{padding:7px 10px;font-size:11px}
+  .hint-box{font-size:12px;padding:12px 14px;line-height:1.65}
+  .err-box{font-size:11px;padding:12px 14px}
+  .empty{font-size:12px;padding:20px}
+
+  /* Tip */
+  .tip{padding:13px 15px;margin-bottom:18px}
+  .tip-lbl{font-size:10px}
+  .tip-txt{font-size:12px;line-height:1.7}
+
+  /* Nav */
+  .l-nav{padding-top:16px;gap:8px}
+  .btn-nav{font-size:12px;padding:11px 16px;min-height:42px}
+
+  /* Congrats / Cheat sheet */
+  .congrats{padding:16px 14px}
+  .congrats h2{font-size:22px}
+  .congrats p{font-size:13px}
+  .cg{grid-template-columns:1fr;gap:10px}
+  .cc{padding:13px}
+  .cc h3{font-size:10px;margin-bottom:8px}
+  .cc pre{font-size:10px;line-height:1.7}
+
+  /* Schema modal — slides up from bottom */
+  .modal{width:100%;max-height:92vh;border-radius:16px 16px 0 0;position:fixed;bottom:0}
+  .overlay{align-items:flex-end;padding:0}
+  .modal-title{font-size:16px}
+  .sc-name{font-size:14px;padding:10px 14px}
+  .sc-rows{font-size:10px}
+  .sc-cols{font-size:11px}
+  .sc-cols th{font-size:10px;padding:7px 12px}
+  .sc-cols td{padding:8px 12px}
+  .sc-type{font-size:10px}
+  .sc-key{font-size:10px}
+  .sc-prev-lbl{font-size:10px}
+  .sc-data{font-size:10px}
+
+  /* Footer */
+  footer{flex-direction:column;align-items:center;gap:5px;padding:14px;text-align:center;width:100%;box-sizing:border-box}
+  footer span{font-size:10px !important}
+
+  /* Toast */
+  .toast{font-size:11px;right:10px;bottom:14px;padding:10px 16px}
+}
+
+/* ── LANDSCAPE PHONE (rotated) ── */
+@media(max-width:900px) and (orientation:landscape){
+  html,body{font-size:13px}
+
+  /* Slimmer header to preserve vertical space */
+  .hdr{height:44px;padding:0 14px}
+  .logo{font-size:16px}
+  .hdr-btn{font-size:12px;padding:4px 10px}
+
+  /* Compact lesson strip */
+  .sidebar{
+    display:flex !important;
+    flex-direction:row;
+    width:100%;
+    height:auto;
+    border-right:none;
+    border-bottom:1px solid var(--border);
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:6px 10px;
+    gap:6px;
+    flex-shrink:0;
+    position:sticky;
+    top:44px;
+    z-index:90;
+    background:var(--surface);
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .sidebar::-webkit-scrollbar{display:none}
+  .sb-cat{display:none}
+  .sb-item{
+    flex-shrink:0;
+    padding:5px 12px;
+    border-left:none;
+    border:1px solid var(--border);
+    border-radius:20px;
+    white-space:nowrap;
+    background:var(--panel);
+    min-height:28px;
+    display:flex;
+    align-items:center;
+  }
+  .sb-item.active{border-color:var(--amber);background:var(--amber-dark)}
+  .sb-check{display:none}
+  .sb-title{font-size:12px;font-weight:600;color:var(--text-dim)}
+  .sb-item.active .sb-title{color:var(--amber-light)}
+  .sb-num{font-size:10px}
+
+  /* Two-column layout in landscape — theory left, editor right */
+  .app{flex-direction:column;overflow:visible;height:auto}
+  .main{padding:14px 20px 40px;width:100%;box-sizing:border-box;overflow-y:visible}
+
+  .l-title{font-size:22px;margin-bottom:12px}
+  .badge{font-size:10px;padding:2px 8px}
+
+  .theory h2{font-size:11px}
+  .theory p,.theory li{font-size:14px}
+  .theory code{font-size:12px}
+  .theory pre{padding:10px 14px}
+  .theory pre code{font-size:12px}
+
+  .chal{padding:12px 16px;margin-bottom:14px}
+  .chal-lbl{font-size:10px}
+  .chal-text{font-size:14px}
+
+  .sql-in{font-size:13px;min-height:70px;padding:10px 14px}
+  .btn-run{font-size:14px;padding:10px 18px;min-height:40px}
+  .btn-2{font-size:13px;padding:10px 14px;min-height:40px}
+  .btn-nav{font-size:13px;padding:10px 14px;min-height:40px}
+
+  .rtbl{font-size:12px}
+  .rtbl th{font-size:11px;padding:8px 10px}
+  .rtbl td{font-size:12px;padding:7px 10px}
+  .hint-box,.err-box{font-size:13px;padding:12px 14px}
+
+  .tip-lbl{font-size:10px}
+  .tip-txt{font-size:13px}
+
+  .congrats h2{font-size:22px}
+  .congrats p{font-size:14px}
+  .cc pre{font-size:11px}
+
+  footer span{font-size:11px !important}
+}
+
+/* LESSON HEADER */
+.l-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.badge{font-size:19px;font-weight:600;padding:4px 12px;border-radius:20px;font-family:var(--mono)}
+.badge-num{background:var(--amber-dark);color:var(--amber)}
+.badge-cat{background:var(--teal-bg);color:var(--teal)}
+.badge-done{background:rgba(37,192,124,0.1);color:var(--green)}
+.l-title{font-family:var(--head);font-size:51px;font-weight:800;color:#e8f0ff;margin-bottom:26px;line-height:1.15}
+
+/* THEORY */
+.theory{margin-bottom:22px;line-height:1.8}
+.theory h2{font-family:var(--head);font-size:24px;font-weight:700;color:var(--amber);margin:0 0 14px;text-transform:uppercase;letter-spacing:.8px}
+.theory p{color:var(--text);margin-bottom:14px}
+.theory ul,.theory ol{padding-left:22px;margin-bottom:14px;color:var(--text)}
+.theory li{margin-bottom:6px}
+.theory code{font-family:var(--mono);font-size:22px;color:var(--amber-light);background:var(--code-bg);padding:2px 8px;border-radius:4px}
+.theory pre{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;margin:14px 0;overflow-x:auto}
+.theory pre code{color:#93c5fd;background:none;padding:0;font-size:22px;line-height:1.8}
+.kw{color:#c084fc}.fn{color:#34d399}.str{color:#fbbf24}.num{color:#fb923c}.cm{color:#3d5068}
+
+/* CHALLENGE */
+.chal{background:linear-gradient(135deg,rgba(232,160,32,0.07) 0%,rgba(232,160,32,0.02) 100%);border:1px solid rgba(232,160,32,0.22);border-radius:var(--rl);padding:20px 24px;margin-bottom:22px}
+.chal-lbl{font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--amber);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.chal-text{color:#dce8f8;font-size:26px}
+.chal-text strong{color:#fff}
+
+/* EDITOR */
+.ed-wrap{margin-bottom:14px}
+.ed-top{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--border);border-bottom:none;border-radius:var(--r) var(--r) 0 0;padding:10px 16px}
+.ed-lbl{font-family:var(--mono);font-size:20px;color:var(--text-dim);display:flex;align-items:center;gap:7px}
+.ed-dot{width:10px;height:10px;background:var(--border2);border-radius:50%;display:inline-block}
+.ed-dot.green{background:#25c07c}.ed-dot.amber{background:var(--amber)}.ed-dot.red{background:var(--red)}
+.ed-reset{background:none;border:none;color:var(--text-muted);font-size:20px;cursor:pointer;font-family:var(--ui);padding:2px 8px;border-radius:4px;transition:all .2s}
+.ed-reset:hover{color:var(--text-dim);background:var(--panel2)}
+.sql-in{width:100%;background:var(--code-bg);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r) var(--r);padding:20px 22px;font-family:var(--mono);font-size:24px;color:#93c5fd;line-height:1.75;resize:vertical;min-height:110px;outline:none;transition:border-color .2s;caret-color:var(--amber-light);tab-size:2}
+.sql-in:focus{border-color:var(--border2)}
+.ed-actions{display:flex;gap:10px;margin-top:11px;flex-wrap:wrap}
+.btn-run{background:var(--amber);color:#0a0a0a;border:none;padding:12px 26px;border-radius:var(--r);font-weight:700;font-size:24px;cursor:pointer;font-family:var(--ui);transition:all .2s;display:flex;align-items:center;gap:6px;letter-spacing:.2px}
+.btn-run:hover{background:var(--amber-light);transform:translateY(-1px)}
+.btn-run:active{transform:scale(.97)}
+.btn-2{background:var(--panel);color:var(--text-dim);border:1px solid var(--border);padding:12px 20px;border-radius:var(--r);font-size:24px;cursor:pointer;font-family:var(--ui);transition:all .2s}
+.btn-2:hover{border-color:var(--border2);color:var(--text);background:var(--panel2)}
+
+/* RESULTS */
+.results-wrap{margin-bottom:26px;min-height:44px}
+.res-hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.res-badge{font-size:20px;font-family:var(--mono);padding:4px 12px;border-radius:20px}
+.ok{background:rgba(37,192,124,0.1);color:var(--green);border:1px solid rgba(37,192,124,0.18)}
+.err{background:rgba(240,96,96,0.08);color:var(--red);border:1px solid rgba(240,96,96,0.18)}
+.res-count{font-size:20px;color:var(--text-dim)}
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border)}
+.rtbl{width:100%;border-collapse:collapse;font-size:22px;font-family:var(--mono)}
+.rtbl th{background:var(--panel);color:var(--amber);font-weight:600;padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;font-size:20px}
+.rtbl td{padding:11px 16px;border-bottom:1px solid var(--border);color:var(--text);white-space:nowrap}
+.rtbl tr:last-child td{border-bottom:none}
+.rtbl tr:nth-child(even) td{background:rgba(255,255,255,0.012)}
+.rtbl tr:hover td{background:rgba(232,160,32,0.04)}
+.err-box{background:rgba(240,96,96,0.06);border:1px solid rgba(240,96,96,0.2);border-radius:var(--r);padding:16px 20px;font-family:var(--mono);font-size:22px;color:var(--red);line-height:1.7}
+.hint-box{background:var(--teal-bg);border:1px solid var(--teal-border);border-radius:var(--r);padding:16px 20px;font-size:24px;color:var(--teal);line-height:1.7}
+.hint-box strong{color:#5de8d0}
+.empty{padding:28px;text-align:center;color:var(--text-muted);font-size:24px;font-style:italic}
+.shortcut-hint{font-size:19px;color:var(--text-muted);margin-top:8px;font-family:var(--mono)}
+
+/* TIP */
+.tip{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:20px 24px;margin-bottom:30px}
+.tip-lbl{font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--amber);margin-bottom:7px}
+.tip-txt{font-size:24px;color:var(--text);line-height:1.75}
+
+/* NAV */
+.l-nav{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--border)}
+.btn-nav{background:var(--panel);color:var(--text-dim);border:1px solid var(--border);padding:12px 24px;border-radius:var(--r);font-size:24px;cursor:pointer;font-family:var(--ui);transition:all .2s;display:flex;align-items:center;gap:6px}
+.btn-nav:hover{border-color:var(--border2);color:var(--text)}
+.btn-nav:disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
+.btn-nav.next{background:var(--amber);color:#0a0a0a;border-color:var(--amber);font-weight:700}
+.btn-nav.next:hover{background:var(--amber-light)}
+.btn-nav.last{background:transparent;color:var(--green);border-color:var(--green);font-weight:600}
+.btn-nav.last:hover{background:rgba(37,192,124,0.08)}
+
+/* CHEAT SHEET */
+.congrats{background:linear-gradient(135deg,rgba(232,160,32,0.08),rgba(27,191,159,0.06));border:1px solid rgba(232,160,32,0.25);border-radius:var(--rl);padding:24px;text-align:center;margin-bottom:28px}
+.congrats h2{font-family:var(--head);font-size:44px;font-weight:800;color:var(--amber-light);margin-bottom:8px}
+.congrats p{color:var(--text);font-size:26px;margin:0}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.cc{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.cc h3{font-family:var(--mono);font-size:19px;color:var(--teal);text-transform:uppercase;letter-spacing:.8px;margin-bottom:11px}
+.cc pre{font-family:var(--mono);font-size:21px;color:#7dd3fc;line-height:1.85;white-space:pre-wrap}
+
+/* SCHEMA MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);width:min(860px,100%);max-height:88vh;overflow:hidden;display:flex;flex-direction:column}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border);flex-shrink:0}
+.modal-title{font-family:var(--head);font-size:27px;font-weight:700;color:var(--amber)}
+.modal-x{background:none;border:none;color:var(--text-dim);font-size:31px;cursor:pointer;line-height:1;padding:0 4px;transition:color .2s;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.modal-x:hover{color:var(--text);background:var(--panel)}
+.modal-body{overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:20px}
+.sc-card{border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.sc-name{background:var(--panel);padding:12px 18px;font-family:var(--mono);font-size:24px;font-weight:600;color:var(--teal);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.sc-rows{color:var(--text-dim);font-size:20px;font-weight:400}
+.sc-cols{width:100%;border-collapse:collapse;font-size:22px;font-family:var(--mono)}
+.sc-cols th{background:var(--code-bg);color:var(--text-muted);padding:8px 16px;text-align:left;font-weight:500;font-size:19px;text-transform:uppercase;letter-spacing:.5px}
+.sc-cols td{padding:10px 16px;border-top:1px solid var(--border);color:var(--text)}
+.sc-type{color:var(--amber-light);font-size:20px}
+.sc-key{color:var(--green);font-size:19px;font-weight:600}
+.sc-prev{padding:14px 18px;background:var(--code-bg);border-top:1px solid var(--border)}
+.sc-prev-lbl{font-size:17px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;font-family:var(--mono)}
+.sc-data{width:100%;border-collapse:collapse;font-size:20px;font-family:var(--mono)}
+.sc-data th{color:var(--text-muted);padding:6px 12px;text-align:left;font-weight:400}
+.sc-data td{padding:6px 12px;border-top:1px solid var(--border);color:#7a90b0}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:#03200f;padding:12px 24px;border-radius:var(--r);font-size:24px;font-weight:700;transform:translateY(70px) scale(.95);opacity:0;transition:all .3s cubic-bezier(.4,0,.2,1);z-index:300;pointer-events:none;box-shadow:0 4px 20px rgba(37,192,124,0.3)}
+.toast.show{transform:translateY(0) scale(1);opacity:1}
+
+/* RESTART BAR */
+.restart-bar{width:100%;background:rgba(37,192,124,0.08);border-bottom:1px solid rgba(37,192,124,0.2);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:16px;flex-wrap:wrap}
+.restart-bar-text{font-family:var(--ui);font-size:20px;color:var(--text-dim)}
+.restart-bar-btn{background:var(--green);color:#03200f;border:none;padding:10px 28px;border-radius:var(--r);font-size:20px;font-weight:700;font-family:var(--ui);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.restart-bar-btn:hover{background:#2edb8e;transform:translateY(-1px)}
+.restart-bar-btn:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">SQL <em>Academy</em> <span class="origin-tag">origin</span></div>
+  <div class="prog-wrap">
+    <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+    <span class="prog-lbl" id="pl">0 / 10 complete</span>
+  </div>
+  <button class="hdr-btn" onclick="openSchema()">⊞&nbsp; Schema</button>
+</header>
+
+<div class="restart-bar">
+  <span class="restart-bar-text">Want to start over?</span>
+  <button class="restart-bar-btn" onclick="restartLessons()">↺ Restart All Lessons</button>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main" id="main"></main>
+</div>
+
+<div class="overlay" id="ov" onclick="closeSchOv(event)">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-title">Database Schema</span>
+      <button class="modal-x" onclick="closeSch()">✕</button>
+    </div>
+    <div class="modal-body" id="sc-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+//  DATABASE
+// ═══════════════════════════════════════════
+const DB = {
+  employees:[
+    {id:1,name:'Alice Johnson',  department_id:1,role:'Engineer',       salary:85000,hire_date:'2020-01-15'},
+    {id:2,name:'Bob Chen',       department_id:2,role:'Manager',        salary:72000,hire_date:'2019-06-01'},
+    {id:3,name:'Carol White',    department_id:1,role:'Senior Engineer',salary:95000,hire_date:'2018-03-22'},
+    {id:4,name:'David Kim',      department_id:3,role:'Analyst',        salary:68000,hire_date:'2021-09-10'},
+    {id:5,name:'Eva Martinez',   department_id:2,role:'Manager',        salary:78000,hire_date:'2020-11-30'},
+    {id:6,name:'Frank Lee',      department_id:1,role:'Senior Engineer',salary:91000,hire_date:'2017-05-14'},
+    {id:7,name:'Grace Park',     department_id:3,role:'Analyst',        salary:65000,hire_date:'2022-02-28'},
+    {id:8,name:'Henry Brown',    department_id:4,role:'Director',       salary:110000,hire_date:'2016-08-05'},
+  ],
+  departments:[
+    {id:1,name:'Engineering',budget:500000,location:'New York'},
+    {id:2,name:'Marketing',  budget:250000,location:'Chicago'},
+    {id:3,name:'Analytics',  budget:180000,location:'Boston'},
+    {id:4,name:'Executive',  budget:300000,location:'New York'},
+  ],
+  projects:[
+    {id:1,name:'Platform Rebuild',department_id:1,budget:120000,status:'Active'},
+    {id:2,name:'Campaign Launch', department_id:2,budget:45000, status:'Active'},
+    {id:3,name:'Data Pipeline',   department_id:3,budget:80000, status:'Completed'},
+    {id:4,name:'AI Integration',  department_id:1,budget:200000,status:'Active'},
+    {id:5,name:'Market Analysis', department_id:3,budget:30000, status:'Completed'},
+  ]
+};
+
+const SCHEMA = {
+  employees:{cols:[{n:'id',t:'INT',k:'PK'},{n:'name',t:'TEXT'},{n:'department_id',t:'INT',k:'FK → departments'},{n:'role',t:'TEXT'},{n:'salary',t:'INT'},{n:'hire_date',t:'DATE'}]},
+  departments:{cols:[{n:'id',t:'INT',k:'PK'},{n:'name',t:'TEXT'},{n:'budget',t:'INT'},{n:'location',t:'TEXT'}]},
+  projects:{cols:[{n:'id',t:'INT',k:'PK'},{n:'name',t:'TEXT'},{n:'department_id',t:'INT',k:'FK → departments'},{n:'budget',t:'INT'},{n:'status',t:'TEXT'}]},
+};
+
+// ═══════════════════════════════════════════
+//  SQL ENGINE
+// ═══════════════════════════════════════════
+class SQLEngine {
+  constructor(db){ this.db = db; }
+
+  run(sql){
+    try{
+      const q = sql.trim().replace(/\s+/g,' ').replace(/;$/,'');
+      if(!/^SELECT/i.test(q)) throw new Error('Only SELECT queries are supported here.');
+      const rows = this.select(q);
+      return {rows, cols: rows.length>0 ? Object.keys(rows[0]) : []};
+    }catch(e){ return {error:e.message}; }
+  }
+
+  select(sql){
+    const p = this.parse(sql);
+    if(!p.from) throw new Error('Missing FROM clause.');
+    const tn = p.from.toLowerCase();
+    if(!this.db[tn]) throw new Error(`Table "${p.from}" not found. Available: ${Object.keys(this.db).join(', ')}.`);
+    let rows = this.db[tn].map(r=>({...r}));
+    for(const j of p.joins) rows = this.join(rows, j, tn);
+    if(p.where) rows = rows.filter(r=>this.evalC(r, p.where));
+    const hasAgg = p.sel.some(c=>c.type==='agg');
+    if(p.group.length || hasAgg) rows = this.doGroup(rows, p.group, p.sel);
+    if(p.having) rows = rows.filter(r=>this.evalC(r, p.having));
+    rows = this.project(rows, p.sel);
+    if(p.order.length) rows = this.doOrder(rows, p.order);
+    if(p.limit!==null) rows = rows.slice(0, p.limit);
+    return rows;
+  }
+
+  parse(sql){
+    const x = pat => { const m=sql.match(pat); return m?m[1].trim():null; };
+    const selStr = x(/^SELECT\s+(.*?)\s+FROM\b/i);
+    const fromStr = x(/\bFROM\s+(\w+)/i);
+    const joins=[];
+    const jr = /\b(?:INNER\s+)?JOIN\s+(\w+)\s+ON\s+([\w.]+\s*=\s*[\w.]+)/gi;
+    let jm;
+    while((jm=jr.exec(sql))!==null) joins.push({table:jm[1],on:jm[2].trim()});
+    return {
+      sel: this.parseSel(selStr||'*'),
+      from: fromStr,
+      joins,
+      where: x(/\bWHERE\s+(.*?)(?=\s+(?:GROUP\s+BY|HAVING|ORDER\s+BY|LIMIT)\b|$)/i),
+      group: (x(/\bGROUP\s+BY\s+(.*?)(?=\s+(?:HAVING|ORDER\s+BY|LIMIT)\b|$)/i)||'').split(',').map(s=>s.trim()).filter(Boolean),
+      having: x(/\bHAVING\s+(.*?)(?=\s+(?:ORDER\s+BY|LIMIT)\b|$)/i),
+      order: (x(/\bORDER\s+BY\s+(.*?)(?=\s+LIMIT\b|$)/i)||'').split(',').map(s=>{const m=s.trim().match(/^(.*?)\s+(ASC|DESC)$/i);return m?{col:m[1].trim(),dir:m[2].toUpperCase()}:{col:s.trim(),dir:'ASC'};}).filter(o=>o.col),
+      limit: (() => { const m=sql.match(/\bLIMIT\s+(\d+)/i); return m?parseInt(m[1]):null; })()
+    };
+  }
+
+  parseSel(str){
+    if(str.trim()==='*') return [{type:'star'}];
+    return str.split(',').map(raw=>{
+      raw=raw.trim(); let alias=null;
+      const am=raw.match(/^(.*?)\s+AS\s+(\w+)$/i);
+      if(am){raw=am[1].trim();alias=am[2];}
+      const agg=raw.match(/^(COUNT|SUM|AVG|MAX|MIN)\s*\(\s*(.*?)\s*\)$/i);
+      if(agg){
+        const fn=agg[1].toUpperCase(), arg=agg[2];
+        const sh = arg.includes('.')?arg.split('.').pop():arg;
+        return {type:'agg',fn,arg,alias:alias||`${fn}(${sh})`};
+      }
+      const dm=raw.match(/^(\w+)\.(\w+)$/);
+      if(dm) return {type:'col',tbl:dm[1],col:dm[2],alias};
+      return {type:'col',col:raw,alias};
+    });
+  }
+
+  join(left, j, lt){
+    const rn=j.table.toLowerCase();
+    if(!this.db[rn]) throw new Error(`Table "${j.table}" not found.`);
+    const right=this.db[rn];
+    const om=j.on.match(/^(\w+)\.(\w+)\s*=\s*(\w+)\.(\w+)$/i);
+    if(!om) throw new Error(`Cannot parse JOIN ON: ${j.on}`);
+    const [,t1,c1,t2,c2]=om;
+    const [lc,rc]=t1.toLowerCase()===lt.toLowerCase()?[c1,c2]:[c2,c1];
+    const res=[];
+    for(const lr of left) for(const rr of right)
+      if(String(lr[lc])===String(rr[rc])){
+        const merged={...lr};
+        for(const [k,v] of Object.entries(rr)) merged[k in merged?`${rn}.${k}`:k]=v;
+        res.push(merged);
+      }
+    return res;
+  }
+
+  evalC(row,cond){
+    const ors=this.split(cond,'OR');
+    return ors.length>1 ? ors.some(p=>this.evalA(row,p.trim())) : this.evalA(row,cond);
+  }
+  evalA(row,cond){ return this.split(cond,'AND').every(p=>this.evalOne(row,p.trim())); }
+
+  split(str,kw){
+    const up=str.toUpperCase(); const parts=[]; let cur='',d=0;
+    for(let i=0;i<str.length;i++){
+      if(str[i]==='(')d++; if(str[i]===')')d--;
+      if(d===0 && up.slice(i).startsWith(kw) && (i===0||/\s/.test(str[i-1])) && /[\s$]/.test(str[i+kw.length]||' ')){
+        parts.push(cur.trim());cur='';i+=kw.length;continue;
+      }
+      cur+=str[i];
+    }
+    parts.push(cur.trim());
+    return parts.filter(p=>p.length>0);
+  }
+
+  evalOne(row,cond){
+    cond=cond.trim();
+    const lm=cond.match(/^(\w+(?:\.\w+)?)\s+(NOT\s+)?LIKE\s+'([^']*)'/i);
+    if(lm){const v=String(this.getV(row,lm[1])||'').toLowerCase();const rx=new RegExp('^'+lm[3].toLowerCase().replace(/%/g,'.*').replace(/_/g,'.')+'$');return lm[2]?!rx.test(v):rx.test(v);}
+    const nm=cond.match(/^(\w+(?:\.\w+)?)\s+IS\s+(NOT\s+)?NULL$/i);
+    if(nm){const v=this.getV(row,nm[1]);const n=v==null||v===undefined;return nm[2]?!n:n;}
+    const im=cond.match(/^(\w+(?:\.\w+)?)\s+(NOT\s+)?IN\s*\(([^)]+)\)/i);
+    if(im){const v=this.getV(row,im[1]);const vs=im[3].split(',').map(s=>this.pv(s.trim()));const r=vs.some(x=>x==v);return im[2]?!r:r;}
+    const cm=cond.match(/^(\w+(?:\.\w+)?)\s*(>=|<=|!=|<>|>|<|=)\s*(.+)$/i);
+    if(cm) return this.cmp(this.getV(row,cm[1]),cm[2],this.pv(cm[3].trim()));
+    throw new Error(`Cannot parse condition: "${cond}"`);
+  }
+
+  getV(row,ref){
+    if(ref.includes('.')){
+      const [t,c]=ref.split('.');
+      const k1=Object.keys(row).find(k=>k.toLowerCase()===`${t}.${c}`.toLowerCase());
+      if(k1) return row[k1];
+      const k2=Object.keys(row).find(k=>k.toLowerCase()===c.toLowerCase());
+      return k2?row[k2]:undefined;
+    }
+    const k=Object.keys(row).find(k=>k.toLowerCase()===ref.toLowerCase());
+    return k?row[k]:undefined;
+  }
+
+  aggV(row,arg){
+    if(!arg||arg==='*') return null;
+    let k=Object.keys(row).find(k=>k.toLowerCase()===arg.toLowerCase());
+    if(!k&&arg.includes('.')){const b=arg.split('.').pop().toLowerCase();k=Object.keys(row).find(k=>k.toLowerCase()===b);}
+    return k!==undefined?parseFloat(row[k]):NaN;
+  }
+
+  pv(s){
+    if(/^'[^']*'$/.test(s)) return s.slice(1,-1);
+    if(/^"[^"]*"$/.test(s)) return s.slice(1,-1);
+    if(/^-?\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+    if(s.toUpperCase()==='NULL') return null;
+    return s;
+  }
+
+  cmp(a,op,b){
+    const na=parseFloat(a),nb=parseFloat(b),bt=!isNaN(na)&&!isNaN(nb);
+    const av=bt?na:String(a||'').toLowerCase(), bv=bt?nb:String(b||'').toLowerCase();
+    return op==='='?av==bv:op==='!='||op==='<>'?av!=bv:op==='>'?av>bv:op==='<'?av<bv:op==='>='?av>=bv:av<=bv;
+  }
+
+  doGroup(rows,gcols,sel){
+    const groups={};
+    for(const row of rows){
+      const key=gcols.map(c=>{const k=Object.keys(row).find(k=>k.toLowerCase()===c.toLowerCase());return k?row[k]:'';}).join('|||')||'__all__';
+      if(!groups[key]){
+        groups[key]={rows:[],gk:{}};
+        for(const c of gcols){
+          let k=Object.keys(row).find(k=>k.toLowerCase()===c.toLowerCase());
+          if(!k&&c.includes('.')){const b=c.split('.').pop().toLowerCase();k=Object.keys(row).find(k=>k.toLowerCase()===c.toLowerCase()||k.toLowerCase()===b);}
+          if(k) groups[key].gk[k]=row[k];
+        }
+      }
+      groups[key].rows.push(row);
+    }
+    return Object.values(groups).map(({rows:gr,gk})=>{
+      const res={...gk};
+      for(const c of sel){
+        if(c.type!=='agg') continue;
+        const {fn,arg,alias}=c;
+        if(fn==='COUNT'){res[alias]=arg==='*'?gr.length:gr.filter(r=>!isNaN(this.aggV(r,arg))).length;}
+        else{
+          const vals=gr.map(r=>this.aggV(r,arg)).filter(v=>!isNaN(v));
+          res[alias]=fn==='SUM'?vals.reduce((a,b)=>a+b,0):fn==='AVG'?(vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length*100)/100:null):fn==='MAX'?Math.max(...vals):Math.min(...vals);
+        }
+      }
+      return res;
+    });
+  }
+
+  project(rows,sel){
+    if(sel.length===1&&sel[0].type==='star') return rows;
+    return rows.map(row=>{
+      const out={};
+      for(const c of sel){
+        if(c.type==='star'){Object.assign(out,row);continue;}
+        if(c.type==='col'){
+          let v;
+          if(c.tbl){v=this.getV(row,`${c.tbl}.${c.col}`);if(v===undefined)v=this.getV(row,c.col);}
+          else v=this.getV(row,c.col);
+          const k=c.alias||(c.tbl?`${c.tbl}.${c.col}`:c.col);
+          out[k]=v!==undefined?v:null;
+        }
+        if(c.type==='agg') out[c.alias]=row[c.alias]!==undefined?row[c.alias]:null;
+      }
+      return out;
+    });
+  }
+
+  doOrder(rows,orders){
+    return [...rows].sort((a,b)=>{
+      for(const {col,dir} of orders){
+        const av=this.getV(a,col),bv=this.getV(b,col);
+        const na=parseFloat(av),nb=parseFloat(bv),bt=!isNaN(na)&&!isNaN(nb);
+        const c=bt?na-nb:String(av||'').toLowerCase()<String(bv||'').toLowerCase()?-1:String(av||'').toLowerCase()>String(bv||'').toLowerCase()?1:0;
+        if(c!==0) return dir==='DESC'?-c:c;
+      }
+      return 0;
+    });
+  }
+}
+
+const engine = new SQLEngine(DB);
+
+// ═══════════════════════════════════════════
+//  LESSONS
+// ═══════════════════════════════════════════
+const LESSONS = [
+  {
+    id:1, icon:'🗄️', title:'Your First Query', cat:'Foundations',
+    theory:`<h2>Welcome to SQL Academy</h2>
+<p>SQL (Structured Query Language) is the universal language of databases. Every major product you use — Salesforce, HubSpot, Spotify, LinkedIn — stores its data in tables and reads it with SQL. If you work with AI tools that connect to data, SQL is what's running underneath.</p>
+<p>You have a sample company database with 3 tables:</p>
+<ul>
+  <li><code>employees</code> — 8 employees with names, roles, and salaries</li>
+  <li><code>departments</code> — 4 departments with budgets and locations</li>
+  <li><code>projects</code> — 5 company projects with statuses</li>
+</ul>
+<p>Click <strong>⊞ Schema</strong> at the top to explore them. The most basic SQL query is:</p>
+<pre><code><span class="kw">SELECT</span> * <span class="kw">FROM</span> employees</code></pre>
+<p><code>SELECT *</code> means "give me every column." <code>FROM employees</code> names the table. That's it — your first SQL query.</p>`,
+    chal:'Run the starter query to see all 8 employees. Just click <strong>▶ Run Query</strong>.',
+    starter:'SELECT * FROM employees',
+    hint:'The query is already written — just click ▶ Run Query!',
+    answer:'SELECT * FROM employees',
+    tip:"If asked 'What is SQL?' in an interview, say: SQL is a declarative language for querying relational databases. Data lives in tables (rows + columns), and SQL lets you select, filter, sort, aggregate, and join that data. It's the backbone of every data-driven application, and it's what AI tools use to read structured data."
+  },
+  {
+    id:2, icon:'🎯', title:'Pick Your Columns', cat:'Foundations',
+    theory:`<h2>SELECT Specific Columns</h2>
+<p><code>SELECT *</code> returns every column, but in real systems you only fetch what you need. It's faster, uses less memory, and makes your code clearer.</p>
+<pre><code><span class="kw">SELECT</span> column1, column2 <span class="kw">FROM</span> table_name</code></pre>
+<p>Example — names and roles only:</p>
+<pre><code><span class="kw">SELECT</span> name, role <span class="kw">FROM</span> employees</code></pre>
+<p>Columns available in <code>employees</code>: <code>id</code>, <code>name</code>, <code>department_id</code>, <code>role</code>, <code>salary</code>, <code>hire_date</code>.</p>`,
+    chal:'Write a query to retrieve only the <strong>name</strong> and <strong>salary</strong> of every employee.',
+    starter:'SELECT name, role FROM employees',
+    hint:'Replace <code>role</code> with <code>salary</code> in the SELECT list.',
+    answer:'SELECT name, salary FROM employees',
+    tip:"Selecting only the columns you need is called 'column projection.' In interviews, always flag SELECT * as a performance issue — it transfers unnecessary data and hides intent. Saying 'I'd use explicit column names in production' shows you think about real-world systems."
+  },
+  {
+    id:3, icon:'🔍', title:'Filter with WHERE', cat:'Filtering',
+    theory:`<h2>The WHERE Clause</h2>
+<p>WHERE filters rows — only rows matching your condition are returned. Think of it as the "show me only..." instruction.</p>
+<pre><code><span class="kw">SELECT</span> * <span class="kw">FROM</span> employees <span class="kw">WHERE</span> salary > 80000</code></pre>
+<p>Comparison operators:</p>
+<ul>
+  <li><code>=</code> equal &nbsp; <code>!=</code> or <code>&lt;&gt;</code> not equal</li>
+  <li><code>&gt;</code> &nbsp; <code>&lt;</code> &nbsp; <code>&gt;=</code> &nbsp; <code>&lt;=</code> &nbsp; numeric comparisons</li>
+  <li><code>LIKE '%text%'</code> — pattern match (<code>%</code> is a wildcard)</li>
+</ul>
+<p>Text values always use single quotes: <code>WHERE role = 'Manager'</code></p>`,
+    chal:'Find all employees with a salary <strong>greater than $80,000</strong>.',
+    starter:"SELECT * FROM employees WHERE department_id = 1",
+    hint:'Change <code>department_id = 1</code> to <code>salary > 80000</code>.',
+    answer:'SELECT * FROM employees WHERE salary > 80000',
+    tip:"WHERE vs HAVING is a classic interview question. WHERE filters individual rows BEFORE any aggregation happens. HAVING filters groups AFTER a GROUP BY. Mixing them up is one of the most common SQL mistakes — knowing the difference will impress interviewers."
+  },
+  {
+    id:4, icon:'🔗', title:'AND &amp; OR', cat:'Filtering',
+    theory:`<h2>Combining Conditions</h2>
+<p>Build multi-condition filters with <code>AND</code> and <code>OR</code>:</p>
+<ul>
+  <li><code>AND</code> — ALL conditions must be true</li>
+  <li><code>OR</code> — ANY one condition being true is enough</li>
+</ul>
+<pre><code><span class="cm">-- Both conditions must match (AND)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> salary > 80000 <span class="kw">AND</span> department_id = 1
+
+<span class="cm">-- Either condition can match (OR)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> department_id = 1 <span class="kw">OR</span> department_id = 2</code></pre>`,
+    chal:"Find employees who are either a <strong>Senior Engineer</strong> OR earn more than <strong>$100,000</strong>.",
+    starter:'SELECT * FROM employees WHERE salary > 80000 AND department_id = 1',
+    hint:"Use OR between these two conditions: <code>role = 'Senior Engineer'</code> and <code>salary > 100000</code>",
+    answer:"SELECT * FROM employees WHERE role = 'Senior Engineer' OR salary > 100000",
+    tip:"AND has higher precedence than OR. When combining them, always use parentheses for safety: WHERE (a = 1 OR b = 2) AND c = 3. Interviewers sometimes ask 'why might this query return unexpected results?' — operator precedence is often the answer."
+  },
+  {
+    id:5, icon:'📊', title:'Sort with ORDER BY', cat:'Shaping Results',
+    theory:`<h2>ORDER BY</h2>
+<p>Without an explicit sort, database results come back in no guaranteed order. Use <code>ORDER BY</code> to control it:</p>
+<ul>
+  <li><code>ASC</code> — ascending: A→Z, 1→100 (default if omitted)</li>
+  <li><code>DESC</code> — descending: Z→A, 100→1</li>
+</ul>
+<pre><code><span class="cm">-- Highest salary first</span>
+<span class="kw">SELECT</span> name, salary <span class="kw">FROM</span> employees
+<span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>
+
+<span class="cm">-- Alphabetical</span>
+<span class="kw">SELECT</span> name <span class="kw">FROM</span> employees
+<span class="kw">ORDER BY</span> name <span class="kw">ASC</span></code></pre>`,
+    chal:'Show employees sorted by <strong>hire_date</strong> from oldest to newest (ascending).',
+    starter:'SELECT name, salary FROM employees ORDER BY salary DESC',
+    hint:'Change <code>salary</code> to <code>hire_date</code>, <code>DESC</code> to <code>ASC</code>, and add <code>hire_date</code> to the SELECT so you can see it.',
+    answer:'SELECT name, hire_date FROM employees ORDER BY hire_date ASC',
+    tip:"ORDER BY supports multiple columns: ORDER BY department_id ASC, salary DESC — sorts by department first, then by salary within each department. This is extremely common in leaderboards and reporting. You can also ORDER BY a column that isn't in your SELECT list."
+  },
+  {
+    id:6, icon:'✂️', title:'LIMIT Results', cat:'Shaping Results',
+    theory:`<h2>LIMIT</h2>
+<p>Production databases can have millions of rows. <code>LIMIT</code> caps how many rows come back — essential for performance and pagination.</p>
+<pre><code><span class="cm">-- Top 3 highest paid</span>
+<span class="kw">SELECT</span> name, salary <span class="kw">FROM</span> employees
+<span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> 3</code></pre>
+<p>Combine LIMIT with ORDER BY to create "Top N" queries — one of the most common patterns in analytics dashboards.</p>`,
+    chal:'Get the <strong>top 5 employees by salary</strong>, highest first.',
+    starter:'SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 3',
+    hint:'Change <code>LIMIT 3</code> to <code>LIMIT 5</code>.',
+    answer:'SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5',
+    tip:"Forgetting LIMIT is a real production incident waiting to happen. Running SELECT * on a 50M-row table without LIMIT can crash an application. In code reviews and interviews, always ask 'what happens if this table grows to millions of rows?' — LIMIT is part of that answer."
+  },
+  {
+    id:7, icon:'🧮', title:'Aggregate Functions', cat:'Aggregation',
+    theory:`<h2>COUNT, SUM, AVG, MAX, MIN</h2>
+<p>Aggregate functions collapse many rows into a single calculated value. This is how reports and dashboards are built.</p>
+<ul>
+  <li><code>COUNT(*)</code> — total number of rows</li>
+  <li><code>SUM(col)</code> — add up all values</li>
+  <li><code>AVG(col)</code> — arithmetic mean</li>
+  <li><code>MAX(col)</code> / <code>MIN(col)</code> — highest / lowest</li>
+</ul>
+<pre><code><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> employees
+<span class="kw">SELECT</span> <span class="fn">AVG</span>(salary) <span class="kw">FROM</span> employees
+<span class="kw">SELECT</span> <span class="fn">MAX</span>(salary), <span class="fn">MIN</span>(salary) <span class="kw">FROM</span> employees</code></pre>`,
+    chal:'Find the <strong>average salary</strong> across all employees.',
+    starter:'SELECT COUNT(*) FROM employees',
+    hint:'Replace <code>COUNT(*)</code> with <code>AVG(salary)</code>.',
+    answer:'SELECT AVG(salary) FROM employees',
+    tip:"COUNT(*) vs COUNT(col) is a trap interviewers love. COUNT(*) counts ALL rows including those with NULL values. COUNT(salary) only counts rows where salary is NOT null. On columns that allow nulls, these return different numbers — always clarify which you mean."
+  },
+  {
+    id:8, icon:'📦', title:'GROUP BY', cat:'Aggregation',
+    theory:`<h2>GROUP BY</h2>
+<p><code>GROUP BY</code> splits rows into buckets by one or more columns, then applies aggregates to each bucket separately. It answers questions like "how many per department?" or "average salary by role?"</p>
+<pre><code><span class="cm">-- Count employees per department</span>
+<span class="kw">SELECT</span> department_id, <span class="fn">COUNT</span>(*)
+<span class="kw">FROM</span> employees
+<span class="kw">GROUP BY</span> department_id
+
+<span class="cm">-- Average salary per department</span>
+<span class="kw">SELECT</span> department_id, <span class="fn">AVG</span>(salary)
+<span class="kw">FROM</span> employees
+<span class="kw">GROUP BY</span> department_id</code></pre>
+<p><strong>Rule:</strong> every non-aggregate column in SELECT must appear in GROUP BY.</p>`,
+    chal:'Find the <strong>average salary per department_id</strong>.',
+    starter:'SELECT department_id, COUNT(*) FROM employees GROUP BY department_id',
+    hint:'Replace <code>COUNT(*)</code> with <code>AVG(salary)</code>.',
+    answer:'SELECT department_id, AVG(salary) FROM employees GROUP BY department_id',
+    tip:"GROUP BY's golden rule is heavily tested: every column in SELECT that isn't an aggregate MUST appear in GROUP BY. Interviewers often show a broken query and ask why it fails — this is the answer most of the time. Also know that WHERE runs before GROUP BY; HAVING runs after."
+  },
+  {
+    id:9, icon:'🤝', title:'JOIN Tables', cat:'Joins',
+    theory:`<h2>INNER JOIN</h2>
+<p>Real databases split data across multiple tables to avoid repetition (this is called normalization). A <code>JOIN</code> brings related tables back together by matching rows.</p>
+<p><code>employees.department_id</code> links to <code>departments.id</code>:</p>
+<pre><code><span class="kw">SELECT</span> employees.name, departments.name
+<span class="kw">FROM</span> employees
+<span class="kw">INNER JOIN</span> departments
+  <span class="kw">ON</span> employees.department_id = departments.id</code></pre>
+<p>The <code>ON</code> clause defines the match condition between tables. INNER JOIN only returns rows that have a match in BOTH tables.</p>`,
+    chal:"Get each employee's <strong>name</strong>, their <strong>department name</strong>, and their <strong>salary</strong>.",
+    starter:'SELECT employees.name, departments.name\nFROM employees\nINNER JOIN departments ON employees.department_id = departments.id',
+    hint:'Add <code>employees.salary</code> to your SELECT list.',
+    answer:'SELECT employees.name, departments.name, employees.salary FROM employees INNER JOIN departments ON employees.department_id = departments.id',
+    tip:"Know all four JOIN types cold: INNER JOIN — only rows with a match in both tables. LEFT JOIN — all rows from the left table, NULLs where no right match. RIGHT JOIN — all from the right. FULL OUTER JOIN — everything from both. LEFT JOIN is the most common in practice — you want all customers even if they have no orders."
+  },
+  {
+    id:10, icon:'🏆', title:'Interview Cheat Sheet', cat:'Interview Prep',
+    theory:`<div class="congrats"><h2>🎉 You're SQL-Ready!</h2><p>You've covered the core concepts that appear in 95% of SQL interview questions. Here's your complete reference.</p></div>
+<div class="cg">
+<div class="cc"><h3>Query Anatomy (order matters!)</h3><pre><span class="kw">SELECT</span>   columns      <span class="cm">-- what to show</span>
+<span class="kw">FROM</span>     table        <span class="cm">-- data source</span>
+<span class="kw">JOIN</span>     t2 <span class="kw">ON</span> ...   <span class="cm">-- combine tables</span>
+<span class="kw">WHERE</span>    condition    <span class="cm">-- filter rows</span>
+<span class="kw">GROUP BY</span> column      <span class="cm">-- bucket rows</span>
+<span class="kw">HAVING</span>   condition   <span class="cm">-- filter groups</span>
+<span class="kw">ORDER BY</span> column      <span class="cm">-- sort output</span>
+<span class="kw">LIMIT</span>    n           <span class="cm">-- cap results</span></pre></div>
+<div class="cc"><h3>Aggregate Functions</h3><pre><span class="fn">COUNT</span>(*)       <span class="cm">-- all rows</span>
+<span class="fn">COUNT</span>(col)     <span class="cm">-- non-null only</span>
+<span class="fn">SUM</span>(salary)    <span class="cm">-- total</span>
+<span class="fn">AVG</span>(salary)    <span class="cm">-- mean</span>
+<span class="fn">MAX</span>(salary)    <span class="cm">-- highest</span>
+<span class="fn">MIN</span>(salary)    <span class="cm">-- lowest</span></pre></div>
+<div class="cc"><h3>Filtering Reference</h3><pre>col = <span class="str">'value'</span>
+col != <span class="str">'value'</span>
+col > <span class="num">100</span>
+col LIKE <span class="str">'%term%'</span>
+col IN (<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>)
+col IS NULL
+a <span class="kw">AND</span> b   <span class="cm">-- both true</span>
+a <span class="kw">OR</span>  b   <span class="cm">-- either true</span></pre></div>
+<div class="cc"><h3>JOIN Types</h3><pre><span class="kw">INNER JOIN</span>  <span class="cm">-- match in both</span>
+<span class="kw">LEFT JOIN</span>   <span class="cm">-- all from left</span>
+<span class="kw">RIGHT JOIN</span>  <span class="cm">-- all from right</span>
+<span class="kw">FULL JOIN</span>   <span class="cm">-- all from both</span>
+
+<span class="cm">Link: ON t1.fk = t2.pk</span></pre></div>
+</div>`,
+    chal:"Final challenge: Show each department's <strong>name</strong> and the <strong>total salary cost</strong> of all employees in it. Requires JOIN + GROUP BY.",
+    starter:'-- Final challenge: department name + total salary\nSELECT departments.name, SUM(employees.salary)\nFROM employees\nINNER JOIN departments ON employees.department_id = departments.id\nGROUP BY departments.name',
+    hint:"The query is mostly complete — try running it as-is first!",
+    answer:'SELECT departments.name, SUM(employees.salary) FROM employees INNER JOIN departments ON employees.department_id = departments.id GROUP BY departments.name',
+    tip:"You now know SELECT, WHERE, ORDER BY, LIMIT, aggregate functions, GROUP BY, and JOINs — that's 95% of what comes up in technical interviews. The best next step: practice on LeetCode SQL (free). Start with Easy tier — questions like 'Second Highest Salary' and 'Employees Earning More Than Their Managers' are classics."
+  }
+];
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let cur = parseInt(localStorage.getItem('sqla_cur')||'0');
+if(cur>=LESSONS.length) cur=0;
+let done = JSON.parse(localStorage.getItem('sqla_done')||'[]');
+
+// ═══════════════════════════════════════════
+//  SIDEBAR
+// ═══════════════════════════════════════════
+function renderSidebar(){
+  const cats=[...new Set(LESSONS.map(l=>l.cat))];
+  let h='';
+  cats.forEach(cat=>{
+    h+=`<div class="sb-cat">${cat}</div>`;
+    LESSONS.filter(l=>l.cat===cat).forEach(l=>{
+      const i=LESSONS.indexOf(l);
+      const isDone=done.includes(l.id), isActive=i===cur;
+      h+=`<div class="sb-item ${isActive?'active':''} ${isDone?'done':''}" onclick="goTo(${i})">
+        <div class="sb-check">${isDone?'✓':''}</div>
+        <div class="sb-title"><span class="sb-num">${l.id}.</span> ${l.title}</div>
+      </div>`;
+    });
+  });
+  document.getElementById('sidebar').innerHTML=h;
+}
+
+// ═══════════════════════════════════════════
+//  MAIN LESSON
+// ═══════════════════════════════════════════
+function renderLesson(){
+  const l=LESSONS[cur];
+  const isDone=done.includes(l.id), isFirst=cur===0, isLast=cur===LESSONS.length-1;
+  const nextBtn = isLast
+    ? `<button class="btn-nav last" onclick="nextLesson()">🏆 Complete!</button>`
+    : `<button class="btn-nav next" onclick="nextLesson()">Next Lesson →</button>`;
+
+  document.getElementById('main').innerHTML=`
+    <div class="l-meta">
+      <span class="badge badge-num">Lesson ${l.id}</span>
+      <span class="badge badge-cat">${l.cat}</span>
+      ${isDone?'<span class="badge badge-done">✓ Complete</span>':''}
+    </div>
+    <h1 class="l-title">${l.icon} ${l.title}</h1>
+
+    <div class="theory">${l.theory}</div>
+
+    <div class="chal">
+      <div class="chal-lbl">🎯 Challenge</div>
+      <div class="chal-text">${l.chal}</div>
+    </div>
+
+    <div class="ed-wrap">
+      <div class="ed-top">
+        <span class="ed-lbl">
+          <span class="ed-dot red"></span>
+          <span class="ed-dot amber"></span>
+          <span class="ed-dot green"></span>
+          &nbsp; SQL Editor
+        </span>
+        <button class="ed-reset" onclick="resetQ()">↺ Reset</button>
+      </div>
+      <textarea class="sql-in" id="qin" spellcheck="false">${l.starter}</textarea>
+      <div class="ed-actions">
+        <button class="btn-run" onclick="runQ()">▶ Run Query</button>
+        <button class="btn-2" onclick="showHint()">💡 Hint</button>
+        <button class="btn-2" onclick="loadAnswer()">✓ Answer</button>
+      </div>
+      <div class="shortcut-hint">Ctrl/Cmd + Enter to run</div>
+    </div>
+
+    <div class="results-wrap" id="res"><div class="empty">Run your query to see results here →</div></div>
+
+    <div class="tip">
+      <div class="tip-lbl">💼 Interview Ready</div>
+      <div class="tip-txt">${l.tip}</div>
+    </div>
+
+    <div class="l-nav">
+      <button class="btn-nav" onclick="prevLesson()" ${isFirst?'disabled':''}>← Previous</button>
+      ${nextBtn}
+    </div>`;
+
+  const ta=document.getElementById('qin');
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart,en=ta.selectionEnd;ta.value=ta.value.substring(0,s)+'  '+ta.value.substring(en);ta.selectionStart=ta.selectionEnd=s+2;}
+    if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runQ();}
+  });
+
+  updProg(); renderSidebar();
+}
+
+function updProg(){
+  const pct=Math.round(done.length/LESSONS.length*100);
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pl').textContent=`${done.length} / ${LESSONS.length} complete`;
+}
+
+// ═══════════════════════════════════════════
+//  ACTIONS
+// ═══════════════════════════════════════════
+function runQ(){
+  const sql=document.getElementById('qin').value.trim();
+  if(!sql) return;
+  const r=engine.run(sql);
+  const res=document.getElementById('res');
+  if(r.error){res.innerHTML=`<div class="err-box">⚠ ${r.error}</div>`;return;}
+  const {rows,cols}=r;
+  if(rows.length===0){
+    res.innerHTML=`<div class="res-hdr"><span class="res-badge ok">✓ Success</span><span class="res-count">0 rows</span></div><div class="empty" style="border:1px solid var(--border);border-radius:var(--r);background:var(--code-bg)">No rows matched your query</div>`;
+    markDone(); return;
+  }
+  const ths=cols.map(c=>`<th>${c}</th>`).join('');
+  const trs=rows.map(r=>`<tr>${cols.map(c=>`<td>${r[c]!==null&&r[c]!==undefined?r[c]:'<span style="color:var(--text-muted)">NULL</span>'}</td>`).join('')}</tr>`).join('');
+  res.innerHTML=`<div class="res-hdr"><span class="res-badge ok">✓ Success</span><span class="res-count">${rows.length} row${rows.length!==1?'s':''}</span></div><div class="tbl-wrap"><table class="rtbl"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+  markDone();
+}
+
+function markDone(){
+  const l=LESSONS[cur];
+  if(!done.includes(l.id)){
+    done.push(l.id);
+    localStorage.setItem('sqla_done',JSON.stringify(done));
+    updProg(); renderSidebar();
+    toast('✓ Lesson complete!');
+  }
+}
+
+function showHint(){
+  const l=LESSONS[cur];
+  document.getElementById('res').innerHTML=`<div class="hint-box">💡 <strong>Hint:</strong> ${l.hint}</div>`;
+}
+
+function loadAnswer(){
+  const l=LESSONS[cur];
+  document.getElementById('qin').value=l.answer;
+  document.getElementById('res').innerHTML=`<div class="hint-box">Answer loaded — click <strong>▶ Run Query</strong> to see it in action.</div>`;
+}
+
+function resetQ(){
+  const l=LESSONS[cur];
+  document.getElementById('qin').value=l.starter;
+  document.getElementById('res').innerHTML=`<div class="empty">Run your query to see results here →</div>`;
+}
+
+function goTo(i){
+  cur=i; localStorage.setItem('sqla_cur',i);
+  renderLesson();
+  document.getElementById('main').scrollTop=0; window.scrollTo(0,0);
+}
+function nextLesson(){ if(cur<LESSONS.length-1) goTo(cur+1); }
+function prevLesson(){ if(cur>0) goTo(cur-1); }
+function restartLessons(){
+  done=[];
+  cur=0;
+  localStorage.removeItem('sqla_done');
+  localStorage.removeItem('sqla_cur');
+  goTo(0);
+  toast('↺ Restarted — good luck!');
+}
+
+// ═══════════════════════════════════════════
+//  SCHEMA MODAL
+// ═══════════════════════════════════════════
+function openSchema(){
+  const body=document.getElementById('sc-body');
+  body.innerHTML=Object.entries(SCHEMA).map(([tn,sc])=>{
+    const colRows=sc.cols.map(c=>`<tr><td>${c.n}</td><td class="sc-type">${c.t}</td><td class="sc-key">${c.k||''}</td></tr>`).join('');
+    const prevH=sc.cols.map(c=>`<th>${c.n}</th>`).join('');
+    const prevR=DB[tn].slice(0,3).map(r=>`<tr>${sc.cols.map(c=>`<td>${r[c.n]}</td>`).join('')}</tr>`).join('');
+    return `<div class="sc-card">
+      <div class="sc-name">${tn} <span class="sc-rows">${DB[tn].length} rows</span></div>
+      <table class="sc-cols"><thead><tr><th>column</th><th>type</th><th>key</th></tr></thead><tbody>${colRows}</tbody></table>
+      <div class="sc-prev">
+        <div class="sc-prev-lbl">Sample data (3 rows)</div>
+        <table class="sc-data"><thead><tr>${prevH}</tr></thead><tbody>${prevR}</tbody></table>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('ov').classList.add('open');
+}
+function closeSch(){ document.getElementById('ov').classList.remove('open'); }
+function closeSchOv(e){ if(e.target.id==='ov') closeSch(); }
+
+// ═══════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+renderLesson();
+</script>
+
+<footer style="background:var(--surface);border-top:1px solid var(--border);padding:18px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;flex-shrink:0">
+  <span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--text-muted)">© 2026 <span style="color:var(--amber);font-weight:600">Carlton Franks</span> — All Rights Reserved</span>
+  <span style="font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--text-muted)">SQL Academy · Origin &nbsp;|&nbsp; <a href="mailto:cfranks518@gmail.com" style="color:var(--teal);text-decoration:none">cfranks518@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/carlton-franks-0ba56974/" target="_blank" rel="noopener noreferrer" style="color:var(--teal);text-decoration:none">LinkedIn</a></span>
+</footer>
+</body>
+</html>
